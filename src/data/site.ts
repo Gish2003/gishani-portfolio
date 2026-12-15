@@ -4,7 +4,7 @@ export const site = {
   name: 'Gishani Nethmini Kirillawala',
   shortName: 'Gishani Kirillawala',
   role: 'Full-Stack AI Engineer',
-  headline: 'Building intelligent applications, from AI systems to the web experiences that bring them to life.',
+  headline: 'Building intelligent applications, from AI systems to the web.',
   intro:
     'I’m a third-year AI undergraduate at the University of Moratuwa. I build LLM agents, RAG knowledge bases, Python and TypeScript backends, and the webhook and notification integrations that connect them to real systems.',
   // Set to '' to hide the availability line.

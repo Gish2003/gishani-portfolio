@@ -4,42 +4,70 @@ import { site } from '../data/site';
 import { cvHref } from '../data/cv';
 
 const nav = [
-  { label: 'Home', href: url('#home') },
   { label: 'Projects', href: url('#projects') },
   { label: 'Expertise', href: url('#expertise') },
   { label: 'About', href: url('#about') },
-  { label: 'Contact', href: url('#contact') },
 ];
+const monogram = site.shortName.split(' ').map((word) => word[0]).join('');
 ---
 <header>
-  <div class="bar glass wrap">
-    <a class="brand" href={url()}>{site.shortName}</a>
-    <nav aria-label="Main">
-      <ul>{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+  <div class="bar wrap">
+    <a class="brand glass" href={url()} aria-label={`${monogram}: ${site.shortName}, home`}>{monogram}</a>
+    <nav class="pill glass" aria-label="Main">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        {cvHref && <li><a href={cvHref} download>CV<span class="sr"> (PDF download)</span></a></li>}
+        <li><a class="contact" href={url('#contact')}><span class="live-dot" aria-hidden="true"></span>Contact</a></li>
+      </ul>
     </nav>
-    <ul class="external">
-      <li><a href={site.github}>GitHub</a></li>
-      <li><a href={site.linkedin}>LinkedIn</a></li>
-    </ul>
-    {cvHref && <a class="button cv" href={cvHref} download>CV<span class="sr"> (PDF download)</span></a>}
   </div>
 </header>
 
 <style>
-  header { position: sticky; top: 0; z-index: 20; padding-top: 0.6rem; }
-  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; padding: 0.5rem 1rem; border-radius: 16px; }
-  .brand { font-weight: 650; color: var(--text); text-decoration: none; margin-right: auto; display: inline-flex; align-items: center; min-height: 36px; }
-  ul { display: flex; margin: 0; padding: 0; list-style: none; }
-  nav { order: 3; width: 100%; }
-  nav ul { justify-content: space-between; }
-  li a { display: inline-flex; align-items: center; min-height: 36px; color: var(--muted); text-decoration: none; font-size: var(--step--1); font-weight: 500; }
-  li a:hover { color: var(--text); }
-  .external { display: none; gap: 1rem; }
-  .cv { min-height: 36px; padding-block: 0.25rem; }
+  /* The empty space between the tile and the pill must not block clicks. */
+  header { position: sticky; top: 0; z-index: 20; padding-top: 0.75rem; pointer-events: none; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem; }
+  .brand, .pill { pointer-events: auto; }
+  /* Page text scrolls under the header, so its glass is more opaque than elsewhere. */
+  .pill { --glass-top: rgba(255, 255, 255, 0.86); --glass-bottom: rgba(255, 255, 255, 0.8); border-radius: 999px; padding: 0.3rem; }
+  .brand {
+    --glass-top: rgba(252, 232, 232, 0.92); --glass-bottom: rgba(247, 213, 213, 0.85);
+    display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 18px;
+    color: var(--text); font-weight: 800; font-size: var(--step-1); letter-spacing: -0.04em; text-decoration: none;
+    transition: transform 0.3s var(--ease);
+  }
+  .brand:hover { transform: rotate(-4deg) scale(1.05); }
+  ul { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; list-style: none; }
+  .pill a {
+    position: relative; isolation: isolate;
+    display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0 0.45rem; border-radius: 999px;
+    color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 600;
+  }
+  /* A glass bubble that grows behind the link under the pointer or keyboard. */
+  .pill a::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+    background: #fff; box-shadow: 0 4px 12px -6px rgba(110, 58, 48, 0.4), inset 0 0 0 1px var(--line);
+    opacity: 0; transform: scale(0.6);
+    transition: opacity 0.25s, transform 0.35s var(--ease);
+  }
+  .pill a:hover::before, .pill a:focus-visible::before, .pill a.contact::before { opacity: 1; transform: none; }
+  .pill a.contact { font-weight: 750; }
+  .pill a.contact:hover::before { box-shadow: 0 8px 18px -8px rgba(110, 58, 48, 0.55), inset 0 0 0 1px var(--accent); }
+  .pill a:focus-visible { border-radius: 999px; outline-offset: 0; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  @media (min-width: 860px) {
-    nav { order: 0; width: auto; }
-    nav ul { gap: 1.5rem; }
-    .external { display: flex; border-left: 1px solid var(--line); padding-left: 1.5rem; }
+
+  @media (max-width: 639px) {
+    /* The tile scrolls away and only the pill stays, to save height. */
+    header { top: -4rem; }
+    header:has(.brand:focus-visible) { top: 0; }
+    .pill { width: 100%; }
+    ul { justify-content: space-between; }
+  }
+  @media (min-width: 640px) {
+    .brand { width: 4.5rem; height: 4.5rem; border-radius: 22px; font-size: var(--step-2); }
+    .pill a { padding: 0 0.95rem; font-size: var(--step--1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand:hover, .pill a::before { transform: none; }
   }
 </style>

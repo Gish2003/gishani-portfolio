@@ -3,36 +3,62 @@ import SystemStack from './SystemStack.astro';
 import { site } from '../data/site';
 import { cvHref } from '../data/cv';
 ---
-<section id="home" class="wrap anchor" aria-labelledby="hero-name">
-  <div>
-    {site.availability && <p class="status"><span aria-hidden="true"></span>{site.availability}</p>}
-    <h1 id="hero-name">{site.name}</h1>
-    <p class="role">{site.role}</p>
-    <p class="headline">{site.headline}</p>
-    <p class="intro">{site.intro}</p>
-    <div class="actions">
-      <a class="button primary" href="#projects">Explore projects</a>
-      {cvHref && <a class="button" href={cvHref} download>Download CV</a>}
-      <a class="button" href={site.github}>GitHub</a>
-      <a class="button" href={site.linkedin}>LinkedIn</a>
-      <a class="button" href="#contact">Contact</a>
+<section id="home" class="wrap anchor" aria-labelledby="hero-title">
+  <div class="stage">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="copy">
+      {site.availability && <p class="status glass"><span class="live-dot" aria-hidden="true"></span>{site.availability}</p>}
+      <h1 id="hero-title">
+        <span class="lead">I’m {site.shortName}, a {site.role}</span>
+        <span class="display">{site.headline}</span>
+      </h1>
+      <p class="intro">{site.intro}</p>
+      <div class="actions">
+        <a class="button primary" href="#projects">Explore projects</a>
+        {cvHref && <a class="button" href={cvHref} download>Download CV</a>}
+        <a class="button" href={site.github}>GitHub</a>
+        <a class="button" href={site.linkedin}>LinkedIn</a>
+      </div>
     </div>
+    <SystemStack />
   </div>
-  <SystemStack />
 </section>
 
 <style>
-  section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; padding-top: clamp(2.5rem, 6vw, 5rem); }
-  .status {
-    display: inline-flex; align-items: center; gap: 0.6rem; font-size: var(--step--1);
-    border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.9rem; margin-bottom: 1.5rem;
+  section { padding-top: clamp(1rem, 2vw, 1.5rem); }
+  .stage {
+    position: relative; isolation: isolate; overflow: clip;
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: end;
+    padding: clamp(1.25rem, 4vw, 3rem); padding-top: clamp(2rem, 8vw, 6rem);
+    background: var(--surface); border: 1px solid #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow);
   }
-  .status span { width: 0.5rem; height: 0.5rem; flex: none; border-radius: 50%; background: var(--teal); }
-  h1 { margin-bottom: 0.3em; }
-  .role { font-size: var(--step-1); font-weight: 600; color: var(--teal); }
-  .headline { font-size: var(--step-1); line-height: 1.4; max-width: 34rem; }
-  .intro { color: var(--muted); max-width: 34rem; margin-bottom: 1.75rem; }
-  @media (min-width: 960px) {
-    section { grid-template-columns: 1.3fr 1fr; }
+  /* Only --text may sit directly on this glow. */
+  .glow {
+    position: absolute; inset: -12%; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(34% 40% at 54% 46%, rgba(242, 188, 188, 0.9), transparent),
+      radial-gradient(34% 44% at 82% 22%, rgba(246, 211, 179, 0.95), transparent),
+      radial-gradient(28% 34% at 66% 78%, rgba(242, 188, 188, 0.6), transparent);
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    50% { transform: translate(-4%, 3%) scale(1.07); }
+    100% { transform: translate(3%, -3%) scale(1.02); }
+  }
+  .status {
+    --radius: 24px;
+    display: inline-flex; align-items: center; gap: 0.6rem; font-size: var(--step--1); font-weight: 600;
+    padding: 0.4rem 1rem; margin-bottom: 1.5rem; line-height: 1.35;
+  }
+  h1 { margin-bottom: 1.25rem; }
+  .lead { display: block; font-size: var(--step-1); font-weight: 550; letter-spacing: -0.01em; margin-bottom: 0.9rem; }
+  .display { display: block; font-size: var(--step-4); font-weight: 700; line-height: 1.04; letter-spacing: -0.045em; max-width: 14em; }
+  .intro { max-width: 36rem; margin-bottom: 1.75rem; }
+  .copy > * { animation: rise 0.7s var(--ease) both; }
+  .copy > :nth-child(2) { animation-delay: 0.08s; }
+  .copy > :nth-child(3) { animation-delay: 0.16s; }
+  .copy > :nth-child(4) { animation-delay: 0.24s; }
+  @media (min-width: 1040px) {
+    .stage { grid-template-columns: minmax(0, 1fr) 19rem; gap: 2rem; }
   }
 </style>
