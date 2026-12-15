@@ -1,0 +1,45 @@
+---
+import { url } from '../data/url';
+import { site } from '../data/site';
+import { cvHref } from '../data/cv';
+
+const nav = [
+  { label: 'Home', href: url('#home') },
+  { label: 'Projects', href: url('#projects') },
+  { label: 'Expertise', href: url('#expertise') },
+  { label: 'About', href: url('#about') },
+  { label: 'Contact', href: url('#contact') },
+];
+---
+<header>
+  <div class="bar glass wrap">
+    <a class="brand" href={url()}>{site.shortName}</a>
+    <nav aria-label="Main">
+      <ul>{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    </nav>
+    <ul class="external">
+      <li><a href={site.github}>GitHub</a></li>
+      <li><a href={site.linkedin}>LinkedIn</a></li>
+    </ul>
+    {cvHref && <a class="button cv" href={cvHref} download>CV<span class="sr"> (PDF download)</span></a>}
+  </div>
+</header>
+
+<style>
+  header { position: sticky; top: 0; z-index: 20; padding-top: 0.6rem; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; padding: 0.5rem 1rem; border-radius: 16px; }
+  .brand { font-weight: 650; color: var(--text); text-decoration: none; margin-right: auto; display: inline-flex; align-items: center; min-height: 36px; }
+  ul { display: flex; margin: 0; padding: 0; list-style: none; }
+  nav { order: 3; width: 100%; }
+  nav ul { justify-content: space-between; }
+  li a { display: inline-flex; align-items: center; min-height: 36px; color: var(--muted); text-decoration: none; font-size: var(--step--1); font-weight: 500; }
+  li a:hover { color: var(--text); }
+  .external { display: none; gap: 1rem; }
+  .cv { min-height: 36px; padding-block: 0.25rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (min-width: 860px) {
+    nav { order: 0; width: auto; }
+    nav ul { gap: 1.5rem; }
+    .external { display: flex; border-left: 1px solid var(--line); padding-left: 1.5rem; }
+  }
+</style>
