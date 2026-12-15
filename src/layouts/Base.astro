@@ -1,6 +1,6 @@
 ---
 import { url as path } from '../data/url';
-import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/manrope';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
@@ -20,7 +20,7 @@ const image = new URL(path('og.png'), Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
-    <meta name="theme-color" content="#0b1218" />
+    <meta name="theme-color" content="#f6f1ec" />
     <link rel="icon" href={path('favicon.svg')} type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
