@@ -31,13 +31,13 @@ const p = project.data;
     </header>
 
     <div class="two">
-      <section class="panel"><h2>The problem</h2><p>{p.problem}</p></section>
-      <section class="panel"><h2>The solution</h2><p>{p.solution}</p></section>
+      <section class="panel reveal"><h2>The problem</h2><p>{p.problem}</p></section>
+      <section class="panel reveal"><h2>The solution</h2><p>{p.solution}</p></section>
     </div>
 
     <div class="two block">
-      <section class="panel"><h2>Team scope</h2><p>{p.teamScope}</p></section>
-      <section class="panel mine">
+      <section class="panel reveal"><h2>Team scope</h2><p>{p.teamScope}</p></section>
+      <section class="panel mine reveal">
         <h2>My contribution</h2>
         <ul class="checks mine">{p.contributions.map((c) => <li>{c}</li>)}</ul>
       </section>
@@ -45,13 +45,13 @@ const p = project.data;
 
     <section class="spaced">
       <h2>How it works</h2>
-      <div class="panel"><Diagram diagram={p.diagram} /></div>
+      <div class="panel tinted reveal"><Diagram diagram={p.diagram} /></div>
     </section>
 
     <section class="spaced">
       <h2>Engineering decisions</h2>
       <div class="two">
-        {p.decisions.map((d) => <div class="panel"><h3>{d.title}</h3><p>{d.detail}</p></div>)}
+        {p.decisions.map((d) => <div class="panel reveal"><h3>{d.title}</h3><p>{d.detail}</p></div>)}
       </div>
     </section>
 
@@ -73,17 +73,17 @@ const p = project.data;
     )}
 
     <div class="two spaced">
-      <section class="panel">
+      <section class="panel reveal">
         <h2>Testing and outcomes</h2>
         <ul class="checks">{p.outcomes.map((o) => <li>{o}</li>)}</ul>
       </section>
-      <section class="panel">
+      <section class="panel reveal">
         <h2>Technology</h2>
         <ul class="tags">{p.stack.map((s) => <li>{s}</li>)}</ul>
       </section>
     </div>
 
-    <nav class="next panel" aria-label="Next project">
+    <nav class="next panel reveal" aria-label="Next project">
       <span class="meta">Next project</span>
       <a href={url(`projects/${next.id}/`)}>{next.data.name}: {next.data.subtitle} →</a>
     </nav>
@@ -101,11 +101,20 @@ const p = project.data;
   .block { margin-top: var(--gap); }
   .spaced { margin-top: clamp(2.5rem, 5vw, 4rem); }
   .panel h2 { font-size: var(--step-1); }
-  .panel.mine { border-color: rgba(240, 180, 106, 0.55); }
-  .panel.mine h2 { color: var(--amber); }
+  .panel.mine { border-color: rgba(138, 74, 6, 0.4); }
+  .panel.mine h2 { color: var(--mine); }
+  /* Colour behind the diagram so its glass nodes have something to refract. */
+  .tinted {
+    background:
+      radial-gradient(50% 45% at 20% 25%, rgba(242, 188, 188, 0.5), transparent),
+      radial-gradient(50% 45% at 80% 75%, rgba(246, 211, 179, 0.65), transparent),
+      var(--surface);
+  }
   .shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   figure { margin: 0; }
-  figure a { display: block; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  figure a { display: block; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+  figure a:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+  @media (prefers-reduced-motion: reduce) { figure a:hover { transform: none; } }
   figure :global(img) { width: 100%; }
   figcaption { margin-top: 0.6rem; color: var(--muted); font-size: var(--step--1); }
   .next { display: grid; gap: 0.3rem; margin-top: clamp(2.5rem, 5vw, 4rem); }

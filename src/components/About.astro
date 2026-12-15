@@ -2,25 +2,25 @@
 import { about } from '../data/site';
 ---
 <section id="about" class="wrap section anchor" aria-labelledby="about-title">
-  <div class="section-head"><h2 id="about-title">About</h2></div>
+  <div class="section-head reveal"><h2 id="about-title">About</h2></div>
   <div class="grid">
-    <div class="panel wide">
+    <div class="panel wide reveal">
       <p class="statement">{about.statement}</p>
     </div>
-    <div class="panel">
+    <div class="panel reveal">
       <h3>Education</h3>
       <p><strong>{about.education.degree}</strong><br />{about.education.school}</p>
       <p class="meta">{about.education.note}</p>
     </div>
-    <div class="panel">
+    <div class="panel reveal">
       <h3>Interests</h3>
       <ul class="tags">{about.interests.map((i) => <li>{i}</li>)}</ul>
     </div>
-    <div class="panel">
+    <div class="panel reveal">
       <h3>Beyond the code</h3>
       <ul class="checks">{about.activities.map((a) => <li><strong>{a.name}</strong><br />{a.role}</li>)}</ul>
     </div>
-    <div class="panel">
+    <div class="panel reveal">
       <h3>Courses</h3>
       <ul class="checks">{about.courses.map((c) => <li><strong>{c.name}</strong><br />{c.by}</li>)}</ul>
     </div>

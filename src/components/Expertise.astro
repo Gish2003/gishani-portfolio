@@ -6,13 +6,13 @@ import { skillGroups, languages } from '../data/site';
 const names = new Map((await getCollection('projects')).map((p) => [p.id, p.data.name]));
 ---
 <section id="expertise" class="wrap section anchor" aria-labelledby="expertise-title">
-  <div class="section-head">
+  <div class="section-head reveal">
     <h2 id="expertise-title">Expertise</h2>
     <p>From the model to the screen: intelligence, the services around it, the data beneath and the interface on top.</p>
   </div>
   <div class="grid">
     {skillGroups.map((group) => (
-      <div class="panel">
+      <div class="panel reveal">
         <p class="meta">{group.layer}</p>
         <h3>{group.title}</h3>
         <ul class="tags">{group.skills.map((s) => <li>{s}</li>)}</ul>
@@ -24,7 +24,7 @@ const names = new Map((await getCollection('projects')).map((p) => [p.id, p.data
       </div>
     ))}
   </div>
-  <div class="panel languages">
+  <div class="panel languages reveal">
     <h3>Languages</h3>
     <ul class="tags">{languages.map((l) => <li>{l}</li>)}</ul>
   </div>
@@ -34,7 +34,7 @@ const names = new Map((await getCollection('projects')).map((p) => [p.id, p.data
   .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
   @media (min-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
   .panel { display: flex; flex-direction: column; }
-  .panel .meta { margin-bottom: 0.25rem; color: var(--teal); }
+  .panel .meta { margin-bottom: 0.25rem; color: var(--accent); }
   .used { margin-top: auto; padding-top: 1.25rem; font-size: var(--step--1); color: var(--muted); }
   .languages { margin-top: var(--gap); }
 </style>

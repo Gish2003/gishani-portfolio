@@ -13,7 +13,7 @@ const { diagram } = Astro.props;
         <li class="step">
           <ul class="row">
             {nodes.map((n) => (
-              <li class:list={['node', { mine: n.mine, pause: n.pause }]}>
+              <li class:list={['node', 'glass', { mine: n.mine, pause: n.pause }]}>
                 {n.mine && <span class="flag mine-flag">My part</span>}
                 {n.pause && <span class="flag">Human pause</span>}
                 <strong>{n.label}</strong>
@@ -34,7 +34,7 @@ const { diagram } = Astro.props;
   .flow { max-width: 40rem; margin-inline: auto; }
   .step:not(:last-child)::after {
     content: ''; display: block; width: 2px; height: 1.6rem; margin-inline: auto;
-    background: linear-gradient(var(--teal), rgba(79, 209, 192, 0.35));
+    background: linear-gradient(var(--accent), var(--blush));
   }
   .row { display: grid; gap: 0.75rem; }
   @media (min-width: 520px) {
@@ -42,11 +42,14 @@ const { diagram } = Astro.props;
   }
   .node {
     display: grid; justify-items: center; align-content: center; gap: 0.2rem; text-align: center;
-    padding: 0.9rem 1rem; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface-2);
+    padding: 0.9rem 1rem; border-color: var(--line-strong); border-radius: 16px;
+    transition: transform 0.3s var(--ease);
   }
-  .node.mine { border-color: var(--amber); background: linear-gradient(var(--amber-soft), var(--amber-soft)), var(--surface-2); }
+  .node:hover { transform: translateY(-2px); }
+  .node.mine { border-color: var(--mine); background: linear-gradient(var(--mine-soft), var(--mine-soft)), #fff; }
   .node.pause { border-style: dashed; }
   .detail { color: var(--muted); font-size: var(--step--1); }
-  .flag { font-family: var(--mono); font-size: 0.72rem; color: var(--teal); }
-  .mine-flag { color: var(--amber); }
+  .flag { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); }
+  .mine-flag { color: var(--mine); }
+  @media (prefers-reduced-motion: reduce) { .node:hover { transform: none; } }
 </style>

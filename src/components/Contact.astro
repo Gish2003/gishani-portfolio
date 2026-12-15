@@ -3,7 +3,7 @@ import { site } from '../data/site';
 import { cvHref } from '../data/cv';
 ---
 <section id="contact" class="wrap section anchor" aria-labelledby="contact-title">
-  <div class="panel box">
+  <div class="panel box reveal">
     <h2 id="contact-title">Get in touch</h2>
     <p>For internships, collaborations or questions about any of these projects, email is the quickest way to reach me.</p>
     <p><a class="email" href={`mailto:${site.email}`}>{site.email}</a></p>
@@ -17,7 +17,12 @@ import { cvHref } from '../data/cv';
 </section>
 
 <style>
-  .box { text-align: center; padding-block: clamp(2.5rem, 6vw, 4rem); background: linear-gradient(160deg, var(--teal-soft), transparent 55%), var(--surface); }
+  .box { text-align: center; padding-block: clamp(2.5rem, 6vw, 4rem); border-radius: var(--radius-lg);
+    background:
+      radial-gradient(60% 90% at 15% 0%, rgba(242, 188, 188, 0.6), transparent),
+      radial-gradient(60% 90% at 90% 100%, rgba(246, 211, 179, 0.7), transparent),
+      var(--surface);
+  }
   .box p { max-width: 34rem; margin-inline: auto; }
   .email { font-size: var(--step-1); font-weight: 600; overflow-wrap: anywhere; }
   .actions { justify-content: center; margin-top: 1.5rem; }

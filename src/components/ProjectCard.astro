@@ -8,7 +8,7 @@ const { id, data } = Astro.props.project;
 const shot = data.screenshots[0];
 const flow = data.diagram.steps.flatMap((step) => ('branches' in step ? step.branches : [step]));
 ---
-<article class="card glass">
+<article class="card glass reveal">
   <div class="visual" aria-hidden="true">
     {shot ? (
       <Image src={shot.src} alt="" widths={[400, 700, 1000]} sizes="(min-width: 860px) 640px, 100vw" />
@@ -22,27 +22,34 @@ const flow = data.diagram.steps.flatMap((step) => ('branches' in step ? step.bra
     <p>{data.summary}</p>
     <p class="mine"><strong>My part</strong> {data.myPart}</p>
     <ul class="tags" aria-label="Technologies">{data.cardTags.map((t) => <li>{t}</li>)}</ul>
-    <p class="more" aria-hidden="true">Read case study →</p>
+    <p class="more" aria-hidden="true">Read case study <span class="arrow">→</span></p>
   </div>
 </article>
 
 <style>
-  .card { position: relative; display: flex; flex-direction: column; overflow: hidden; transition: transform 0.2s, border-color 0.2s; }
-  .card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
-  .card:focus-within { border-color: var(--teal); outline: 3px solid var(--teal); outline-offset: 2px; }
-  .visual { height: 14rem; overflow: hidden; border-bottom: 1px solid var(--line); background: rgba(11, 18, 24, 0.55); }
-  .visual :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .card { display: flex; flex-direction: column; overflow: hidden; transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift), inset 0 1px 0 #fff; }
+  .card:hover::before { opacity: 1; transform: translate(14%, 8%); }
+  .card:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .visual { height: 14rem; overflow: hidden; border-bottom: 1px solid var(--line); background: linear-gradient(135deg, rgba(242, 188, 188, 0.45), rgba(246, 211, 179, 0.55)); }
+  .visual :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.6s var(--ease); }
+  .card:hover .visual :global(img) { transform: scale(1.04); }
   ol { list-style: none; margin: 0; height: 100%; padding: 1rem; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 0.5rem; }
-  ol li { font-family: var(--mono); font-size: 0.75rem; border: 1px solid var(--line-strong); border-radius: 8px; padding: 0.3rem 0.6rem; background: var(--surface-2); }
-  ol li.mine { border-color: var(--amber); }
+  ol li { font-family: var(--mono); font-size: 0.75rem; border: 1px solid #fff; border-radius: 10px; padding: 0.3rem 0.6rem; background: rgba(255, 255, 255, 0.8); box-shadow: 0 6px 14px -10px rgba(110, 58, 48, 0.55); }
+  ol li.mine { border-color: var(--mine); }
   .body { display: flex; flex-direction: column; flex: 1; padding: clamp(1.1rem, 2.5vw, 1.6rem); }
   h3 { margin-bottom: 0.6rem; }
   h3 a { color: var(--text); text-decoration: none; }
   h3 a span { display: block; font-size: var(--step-0); font-weight: 500; color: var(--muted); margin-top: 0.25rem; }
   h3 a::after { content: ''; position: absolute; inset: 0; }
   h3 a:focus-visible { outline: none; }
-  .mine { border-left: 3px solid var(--amber); padding-left: 0.8rem; }
-  .mine strong { display: block; color: var(--amber); font-size: var(--step--1); }
+  .mine { border-left: 3px solid var(--mine); padding-left: 0.8rem; }
+  .mine strong { display: block; color: var(--mine); font-size: var(--step--1); }
   .tags { margin-top: auto; }
-  .more { margin-top: 1rem; color: var(--teal); font-weight: 600; }
+  .more { margin-top: 1rem; color: var(--accent); font-weight: 700; }
+  .arrow { display: inline-block; transition: transform 0.3s var(--ease); }
+  .card:hover .arrow { transform: translateX(6px); }
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover::before, .card:hover .arrow, .card:hover .visual :global(img) { transform: none; }
+  }
 </style>
