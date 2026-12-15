@@ -9,6 +9,7 @@ import { cvHref } from '../data/cv';
     <p><a class="email" href={`mailto:${site.email}`}>{site.email}</a></p>
     <div class="actions">
       <a class="button primary" href={`mailto:${site.email}`}>Email me</a>
+      <a class="button" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}`} target="_blank" rel="noopener">Open in Gmail</a>
       <a class="button" href={site.linkedin}>LinkedIn</a>
       <a class="button" href={site.github}>GitHub</a>
       {cvHref && <a class="button" href={cvHref} download>Download CV</a>}
