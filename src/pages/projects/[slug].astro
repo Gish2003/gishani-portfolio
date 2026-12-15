@@ -1,0 +1,113 @@
+---
+import { url } from '../../data/url';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Diagram from '../../components/Diagram.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+interface Props { project: CollectionEntry<'projects'>; next: CollectionEntry<'projects'> }
+const { project, next } = Astro.props;
+const p = project.data;
+---
+<Base title={`${p.name} | ${site.shortName}`} description={`${p.subtitle}. ${p.myPart}`}>
+  <article class="wrap">
+    <header class="head">
+      <p><a href={url('#projects')}>← All projects</a></p>
+      <p class="meta">{p.context} · Team of {p.teamSize}</p>
+      <h1>{p.name}</h1>
+      <p class="subtitle">{p.subtitle}</p>
+      <ul class="tags" aria-label="Focus areas">{p.focus.map((f) => <li>{f}</li>)}</ul>
+      <div class="actions">{p.links.map((l) => <a class="button" href={l.url}>{l.label}</a>)}</div>
+      {p.note && <p class="note" role="note">{p.note}</p>}
+    </header>
+
+    <div class="two">
+      <section class="panel"><h2>The problem</h2><p>{p.problem}</p></section>
+      <section class="panel"><h2>The solution</h2><p>{p.solution}</p></section>
+    </div>
+
+    <div class="two block">
+      <section class="panel"><h2>Team scope</h2><p>{p.teamScope}</p></section>
+      <section class="panel mine">
+        <h2>My contribution</h2>
+        <ul class="checks mine">{p.contributions.map((c) => <li>{c}</li>)}</ul>
+      </section>
+    </div>
+
+    <section class="spaced">
+      <h2>How it works</h2>
+      <div class="panel"><Diagram diagram={p.diagram} /></div>
+    </section>
+
+    <section class="spaced">
+      <h2>Engineering decisions</h2>
+      <div class="two">
+        {p.decisions.map((d) => <div class="panel"><h3>{d.title}</h3><p>{d.detail}</p></div>)}
+      </div>
+    </section>
+
+    {p.screenshots.length > 0 && (
+      <section class="spaced">
+        <h2>Screens</h2>
+        <p class="meta">From the team’s repository, using synthetic data.</p>
+        <div class="shots">
+          {p.screenshots.map((s) => (
+            <figure>
+              <a href={s.src.src}>
+                <Image src={s.src} alt={s.alt} widths={[480, 800, 1160, 1600]} sizes="(min-width: 1200px) 1160px, 100vw" />
+              </a>
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <div class="two spaced">
+      <section class="panel">
+        <h2>Testing and outcomes</h2>
+        <ul class="checks">{p.outcomes.map((o) => <li>{o}</li>)}</ul>
+      </section>
+      <section class="panel">
+        <h2>Technology</h2>
+        <ul class="tags">{p.stack.map((s) => <li>{s}</li>)}</ul>
+      </section>
+    </div>
+
+    <nav class="next panel" aria-label="Next project">
+      <span class="meta">Next project</span>
+      <a href={url(`projects/${next.id}/`)}>{next.data.name}: {next.data.subtitle} →</a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .head { padding-block: clamp(2rem, 5vw, 4rem) 2.5rem; }
+  .head h1 { margin-bottom: 0.2em; }
+  .subtitle { font-size: var(--step-1); color: var(--muted); }
+  .head .actions { margin-top: 1.5rem; }
+  .note { margin-top: 1.5rem; max-width: 46rem; border-left: 3px solid var(--line-strong); padding-left: 1rem; color: var(--muted); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+  @media (min-width: 760px) { .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .block { margin-top: var(--gap); }
+  .spaced { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .panel h2 { font-size: var(--step-1); }
+  .panel.mine { border-color: rgba(240, 180, 106, 0.55); }
+  .panel.mine h2 { color: var(--amber); }
+  .shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  figure { margin: 0; }
+  figure a { display: block; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  figure :global(img) { width: 100%; }
+  figcaption { margin-top: 0.6rem; color: var(--muted); font-size: var(--step--1); }
+  .next { display: grid; gap: 0.3rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .next a { font-size: var(--step-1); font-weight: 600; }
+</style>
