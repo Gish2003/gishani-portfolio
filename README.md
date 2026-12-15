@@ -23,7 +23,7 @@ The first time you test, run `npx playwright install chromium`.
 | --- | --- |
 | Name, headline, intro, availability, links, skills, about | `src/data/site.ts` |
 | A project | its file in `src/content/projects/` |
-| Colours, type, spacing | `src/styles/tokens.css` |
+| Colours, type, spacing, glass | `src/styles/tokens.css` (`npm test` checks text contrast) |
 | Social preview image | `public/og.png` (1200 × 630) |
 
 A new `.md` file in `src/content/projects/` adds a card and a case-study page. The build fails if a required field is missing.
