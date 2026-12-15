@@ -1,0 +1,24 @@
+---
+import { site } from '../data/site';
+import { cvHref } from '../data/cv';
+---
+<section id="contact" class="wrap section anchor" aria-labelledby="contact-title">
+  <div class="panel box">
+    <h2 id="contact-title">Get in touch</h2>
+    <p>For internships, collaborations or questions about any of these projects, email is the quickest way to reach me.</p>
+    <p><a class="email" href={`mailto:${site.email}`}>{site.email}</a></p>
+    <div class="actions">
+      <a class="button primary" href={`mailto:${site.email}`}>Email me</a>
+      <a class="button" href={site.linkedin}>LinkedIn</a>
+      <a class="button" href={site.github}>GitHub</a>
+      {cvHref && <a class="button" href={cvHref} download>Download CV</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .box { text-align: center; padding-block: clamp(2.5rem, 6vw, 4rem); background: linear-gradient(160deg, var(--teal-soft), transparent 55%), var(--surface); }
+  .box p { max-width: 34rem; margin-inline: auto; }
+  .email { font-size: var(--step-1); font-weight: 600; overflow-wrap: anywhere; }
+  .actions { justify-content: center; margin-top: 1.5rem; }
+</style>

@@ -1,0 +1,38 @@
+---
+import SystemStack from './SystemStack.astro';
+import { site } from '../data/site';
+import { cvHref } from '../data/cv';
+---
+<section id="home" class="wrap anchor" aria-labelledby="hero-name">
+  <div>
+    {site.availability && <p class="status"><span aria-hidden="true"></span>{site.availability}</p>}
+    <h1 id="hero-name">{site.name}</h1>
+    <p class="role">{site.role}</p>
+    <p class="headline">{site.headline}</p>
+    <p class="intro">{site.intro}</p>
+    <div class="actions">
+      <a class="button primary" href="#projects">Explore projects</a>
+      {cvHref && <a class="button" href={cvHref} download>Download CV</a>}
+      <a class="button" href={site.github}>GitHub</a>
+      <a class="button" href={site.linkedin}>LinkedIn</a>
+      <a class="button" href="#contact">Contact</a>
+    </div>
+  </div>
+  <SystemStack />
+</section>
+
+<style>
+  section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; padding-top: clamp(2.5rem, 6vw, 5rem); }
+  .status {
+    display: inline-flex; align-items: center; gap: 0.6rem; font-size: var(--step--1);
+    border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.9rem; margin-bottom: 1.5rem;
+  }
+  .status span { width: 0.5rem; height: 0.5rem; flex: none; border-radius: 50%; background: var(--teal); }
+  h1 { margin-bottom: 0.3em; }
+  .role { font-size: var(--step-1); font-weight: 600; color: var(--teal); }
+  .headline { font-size: var(--step-1); line-height: 1.4; max-width: 34rem; }
+  .intro { color: var(--muted); max-width: 34rem; margin-bottom: 1.75rem; }
+  @media (min-width: 960px) {
+    section { grid-template-columns: 1.3fr 1fr; }
+  }
+</style>

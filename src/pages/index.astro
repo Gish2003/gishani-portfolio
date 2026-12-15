@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Expertise from '../components/Expertise.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import { site } from '../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base
+  title={`${site.shortName} | ${site.role}`}
+  description={`${site.name}, ${site.role}. AI-powered applications, agentic systems, machine learning and full-stack web development.`}
+>
+  <Hero />
+  <section id="projects" class="wrap section anchor" aria-labelledby="projects-title">
+    <div class="section-head">
+      <h2 id="projects-title">Projects</h2>
+      <p>Four team projects. Each card says what I owned; the case study shows how it works.</p>
+    </div>
+    <div class="bento">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+  <Expertise />
+  <About />
+  <Contact />
+</Base>
+
+<style>
+  .bento { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+  @media (min-width: 860px) {
+    .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .bento > :global(:nth-child(4n + 1)), .bento > :global(:nth-child(4n)) { grid-column: span 7; }
+    .bento > :global(:nth-child(4n + 2)), .bento > :global(:nth-child(4n + 3)) { grid-column: span 5; }
+  }
+</style>

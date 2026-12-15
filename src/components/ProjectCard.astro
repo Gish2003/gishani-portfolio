@@ -1,0 +1,48 @@
+---
+import { url } from '../data/url';
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+interface Props { project: CollectionEntry<'projects'> }
+const { id, data } = Astro.props.project;
+const shot = data.screenshots[0];
+const flow = data.diagram.steps.flatMap((step) => ('branches' in step ? step.branches : [step]));
+---
+<article class="card glass">
+  <div class="visual" aria-hidden="true">
+    {shot ? (
+      <Image src={shot.src} alt="" widths={[400, 700, 1000]} sizes="(min-width: 860px) 640px, 100vw" />
+    ) : (
+      <ol>{flow.slice(0, 7).map((n) => <li class:list={{ mine: n.mine }}>{n.label}</li>)}</ol>
+    )}
+  </div>
+  <div class="body">
+    <p class="meta">{data.context} · Team of {data.teamSize}</p>
+    <h3><a href={url(`projects/${id}/`)}>{data.name} <span>{data.subtitle}</span></a></h3>
+    <p>{data.summary}</p>
+    <p class="mine"><strong>My part</strong> {data.myPart}</p>
+    <ul class="tags" aria-label="Technologies">{data.cardTags.map((t) => <li>{t}</li>)}</ul>
+    <p class="more" aria-hidden="true">Read case study →</p>
+  </div>
+</article>
+
+<style>
+  .card { position: relative; display: flex; flex-direction: column; overflow: hidden; transition: transform 0.2s, border-color 0.2s; }
+  .card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+  .card:focus-within { border-color: var(--teal); outline: 3px solid var(--teal); outline-offset: 2px; }
+  .visual { height: 14rem; overflow: hidden; border-bottom: 1px solid var(--line); background: rgba(11, 18, 24, 0.55); }
+  .visual :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  ol { list-style: none; margin: 0; height: 100%; padding: 1rem; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 0.5rem; }
+  ol li { font-family: var(--mono); font-size: 0.75rem; border: 1px solid var(--line-strong); border-radius: 8px; padding: 0.3rem 0.6rem; background: var(--surface-2); }
+  ol li.mine { border-color: var(--amber); }
+  .body { display: flex; flex-direction: column; flex: 1; padding: clamp(1.1rem, 2.5vw, 1.6rem); }
+  h3 { margin-bottom: 0.6rem; }
+  h3 a { color: var(--text); text-decoration: none; }
+  h3 a span { display: block; font-size: var(--step-0); font-weight: 500; color: var(--muted); margin-top: 0.25rem; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  h3 a:focus-visible { outline: none; }
+  .mine { border-left: 3px solid var(--amber); padding-left: 0.8rem; }
+  .mine strong { display: block; color: var(--amber); font-size: var(--step--1); }
+  .tags { margin-top: auto; }
+  .more { margin-top: 1rem; color: var(--teal); font-weight: 600; }
+</style>

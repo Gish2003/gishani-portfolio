@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { diagram: CollectionEntry<'projects'>['data']['diagram'] }
+const { diagram } = Astro.props;
+---
+<figure>
+  <figcaption>{diagram.caption}</figcaption>
+  <ol class="flow">
+    {diagram.steps.map((step) => {
+      const nodes = 'branches' in step ? step.branches : [step];
+      return (
+        <li class="step">
+          <ul class="row">
+            {nodes.map((n) => (
+              <li class:list={['node', { mine: n.mine, pause: n.pause }]}>
+                {n.mine && <span class="flag mine-flag">My part</span>}
+                {n.pause && <span class="flag">Human pause</span>}
+                <strong>{n.label}</strong>
+                {n.detail && <span class="detail">{n.detail}</span>}
+              </li>
+            ))}
+          </ul>
+        </li>
+      );
+    })}
+  </ol>
+</figure>
+
+<style>
+  figure { margin: 0; }
+  figcaption { color: var(--muted); margin-bottom: 1.5rem; text-align: center; }
+  ol, ul { list-style: none; margin: 0; padding: 0; }
+  .flow { max-width: 40rem; margin-inline: auto; }
+  .step:not(:last-child)::after {
+    content: ''; display: block; width: 2px; height: 1.6rem; margin-inline: auto;
+    background: linear-gradient(var(--teal), rgba(79, 209, 192, 0.35));
+  }
+  .row { display: grid; gap: 0.75rem; }
+  @media (min-width: 520px) {
+    .row { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  }
+  .node {
+    display: grid; justify-items: center; align-content: center; gap: 0.2rem; text-align: center;
+    padding: 0.9rem 1rem; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface-2);
+  }
+  .node.mine { border-color: var(--amber); background: linear-gradient(var(--amber-soft), var(--amber-soft)), var(--surface-2); }
+  .node.pause { border-style: dashed; }
+  .detail { color: var(--muted); font-size: var(--step--1); }
+  .flag { font-family: var(--mono); font-size: 0.72rem; color: var(--teal); }
+  .mine-flag { color: var(--amber); }
+</style>

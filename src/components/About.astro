@@ -1,0 +1,37 @@
+---
+import { about } from '../data/site';
+---
+<section id="about" class="wrap section anchor" aria-labelledby="about-title">
+  <div class="section-head"><h2 id="about-title">About</h2></div>
+  <div class="grid">
+    <div class="panel wide">
+      <p class="statement">{about.statement}</p>
+    </div>
+    <div class="panel">
+      <h3>Education</h3>
+      <p><strong>{about.education.degree}</strong><br />{about.education.school}</p>
+      <p class="meta">{about.education.note}</p>
+    </div>
+    <div class="panel">
+      <h3>Interests</h3>
+      <ul class="tags">{about.interests.map((i) => <li>{i}</li>)}</ul>
+    </div>
+    <div class="panel">
+      <h3>Beyond the code</h3>
+      <ul class="checks">{about.activities.map((a) => <li><strong>{a.name}</strong><br />{a.role}</li>)}</ul>
+    </div>
+    <div class="panel">
+      <h3>Courses</h3>
+      <ul class="checks">{about.courses.map((c) => <li><strong>{c.name}</strong><br />{c.by}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .wide { grid-column: 1 / -1; }
+  }
+  .statement { font-size: var(--step-1); line-height: 1.5; max-width: 52rem; }
+</style>
