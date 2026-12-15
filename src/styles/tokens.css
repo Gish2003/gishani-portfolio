@@ -1,0 +1,30 @@
+/* Midnight + teal. Change colours, type and spacing here. */
+:root {
+  --bg: #0b1218;
+  --surface: #131d26;
+  --surface-2: #192631;
+  --glass: rgba(25, 38, 49, 0.6);
+  --line: rgba(157, 176, 186, 0.18);
+  --line-strong: rgba(157, 176, 186, 0.34);
+  --text: #e9eef0;
+  --muted: #9db0ba;
+  --teal: #4fd1c0;
+  --teal-soft: rgba(79, 209, 192, 0.12);
+  --amber: #f0b46a;
+  --amber-soft: rgba(240, 180, 106, 0.1);
+
+  --font: 'Instrument Sans Variable', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --step--1: clamp(0.85rem, 0.83rem + 0.1vw, 0.9rem);
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.075rem);
+  --step-1: clamp(1.2rem, 1.14rem + 0.3vw, 1.375rem);
+  --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.25rem);
+  --step-3: clamp(2.1rem, 1.5rem + 2.9vw, 3.9rem);
+
+  --gap: clamp(1rem, 0.7rem + 1.3vw, 1.5rem);
+  --section: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+  --radius: 20px;
+  --shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.8);
+  --width: 1160px;
+}
