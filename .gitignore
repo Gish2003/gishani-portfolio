@@ -1,0 +1,12 @@
+# Private source material: the CV contains a phone number and this repo is public
+Gishani_Kirillawala_CV_1.pdf
+PORTFOLIO_HANDOVER_UPDATED.md
+
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.env*
+.DS_Store
+Thumbs.db
