@@ -1,29 +1,36 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; color-scheme: dark; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; color-scheme: light; background: var(--bg); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font);
   font-size: var(--step-0);
   line-height: 1.6;
   color: var(--text);
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(60rem 40rem at 90% -5%, rgba(79, 209, 192, 0.13), transparent 60%),
-    radial-gradient(50rem 36rem at -10% 35%, rgba(64, 120, 190, 0.12), transparent 60%);
-  background-repeat: no-repeat;
   overflow-wrap: break-word;
 }
-h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 0.5em; letter-spacing: -0.015em; text-wrap: balance; }
-h1 { font-size: var(--step-3); font-weight: 650; }
-h2 { font-size: var(--step-2); font-weight: 620; }
-h3 { font-size: var(--step-1); font-weight: 600; }
+/* Soft colour and grain behind the page, so the glass has something to refract. */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
+    radial-gradient(46rem 34rem at 92% 6%, rgba(246, 211, 179, 0.7), transparent 68%),
+    radial-gradient(40rem 34rem at -8% 46%, rgba(242, 188, 188, 0.5), transparent 68%),
+    radial-gradient(44rem 32rem at 96% 90%, rgba(242, 188, 188, 0.45), transparent 68%);
+}
+h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 0.5em; letter-spacing: -0.025em; text-wrap: balance; }
+h1 { font-size: var(--step-3); font-weight: 700; }
+h2 { font-size: var(--step-2); font-weight: 700; }
+h3 { font-size: var(--step-1); font-weight: 650; }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--teal); text-underline-offset: 0.2em; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
-::selection { background: var(--teal); color: var(--bg); }
+a {
+  color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px;
+  transition: text-underline-offset 0.2s var(--ease), text-decoration-color 0.2s;
+}
+a:hover { text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--blush); color: var(--text); }
 
 .wrap { width: min(100% - 2.5rem, var(--width)); margin-inline: auto; }
 .section { padding-block: var(--section) 0; }
@@ -33,47 +40,117 @@ a:hover { text-decoration-thickness: 2px; }
 .meta { font-family: var(--mono); font-size: var(--step--1); color: var(--muted); }
 .skip {
   position: absolute; left: 1rem; top: -10rem; z-index: 100;
-  background: var(--teal); color: var(--bg); padding: 0.6rem 1rem; border-radius: 8px; font-weight: 600;
+  background: var(--text); color: var(--on-ink); padding: 0.6rem 1rem; border-radius: 10px; font-weight: 600;
 }
 .skip:focus { top: 1rem; }
 
+/* Liquid glass: tinted blur, bright edges and a soft specular highlight. */
 .glass {
+  position: relative;
+  isolation: isolate;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow: var(--shadow);
+}
+.glass::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(120% 90% at 8% 0%, rgba(255, 255, 255, 0.95), transparent 46%);
+  opacity: 0.7;
+  transition: opacity 0.35s, transform 0.6s var(--ease);
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass { background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .glass {
+    background: linear-gradient(165deg, var(--glass-top), var(--glass-bottom) 60%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    backdrop-filter: blur(20px) saturate(170%);
+    border-color: var(--glass-edge);
+    box-shadow:
+      var(--shadow),
+      0 0 0 1px rgba(110, 58, 48, 0.06),
+      inset 0 1px 0 #fff,
+      inset 0 -10px 22px -18px rgba(110, 58, 48, 0.35);
+  }
 }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2rem); }
+
+.panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow), inset 0 1px 0 #fff; padding: clamp(1.25rem, 3vw, 2rem);
+}
 
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .button {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
-  padding: 0.6rem 1.15rem; border-radius: 999px; border: 1px solid var(--line-strong);
-  color: var(--text); font-weight: 600; text-decoration: none;
-  transition: background-color 0.18s, border-color 0.18s, transform 0.18s;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px;
+  padding: 0.6rem 1.3rem; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+  box-shadow: inset 0 1px 0 #fff, 0 10px 20px -14px rgba(110, 58, 48, 0.45);
+  color: var(--text); font-weight: 650; text-decoration: none;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s;
 }
-.button:hover { border-color: var(--teal); background: var(--teal-soft); transform: translateY(-2px); }
-.button.primary { background: var(--teal); border-color: var(--teal); color: var(--bg); }
-.button.primary:hover { background: #6fe0d1; }
+/* The light that sweeps across a button on hover. It sits behind the label. */
+.button::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.95) 50%, transparent 70%);
+  transform: translateX(-110%);
+}
+.button:hover {
+  text-decoration: none; border-color: var(--accent); transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 #fff, 0 16px 26px -16px rgba(110, 58, 48, 0.55);
+}
+.button:hover::after { transform: translateX(110%); transition: transform 0.7s var(--ease); }
+.button:active { transform: translateY(0) scale(0.97); }
+.button.primary {
+  background: var(--text); border-color: var(--text); color: var(--on-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 14px 24px -14px rgba(34, 29, 28, 0.7);
+}
+.button.primary::after { background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
 .tags li {
   font-family: var(--mono); font-size: 0.8rem; color: var(--text);
-  border: 1px solid var(--line); border-radius: 999px; padding: 0.15rem 0.65rem; background: rgba(157, 176, 186, 0.07);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.15rem 0.65rem;
+  background: rgba(255, 255, 255, 0.65); box-shadow: inset 0 1px 0 #fff;
 }
 .checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.7rem; }
 .checks li { position: relative; padding-left: 1.4rem; }
 .checks li::before {
   content: ''; position: absolute; left: 0.1rem; top: 0.62em; width: 0.5rem; height: 0.5rem;
-  border-radius: 2px; background: var(--teal); transform: rotate(45deg);
+  border-radius: 2px; background: var(--accent); transform: rotate(45deg);
 }
-.checks.mine li::before { background: var(--amber); }
+.checks.mine li::before { background: var(--mine); }
+
+/* Blocks rise into place as they scroll in. Browsers without scroll timelines just show them.
+   Uses `translate`, so hover effects that use `transform` still work. */
+@keyframes reveal { from { opacity: 0; translate: 0 28px; } }
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0px entry 90px; }
+  }
+}
+
+/* People who ask for less transparency or more contrast get solid surfaces. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body::before { display: none; }
+  .glass {
+    background: var(--surface); border-color: var(--line-strong);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .glass::before { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .button:hover, .card:hover { transform: none !important; }
+  .button:hover, .button:active, .card:hover { transform: none !important; }
+  .button::after { display: none; }
 }
+
+/* Shared micro animations */
+@keyframes rise { from { opacity: 0; translate: 0 18px; } }
+.live-dot { position: relative; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ok); }
+.live-dot::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; background: inherit; opacity: 0;
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(2.8); opacity: 0; } }
