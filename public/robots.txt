@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gish2003.github.io/gishani-portfolio/sitemap-index.xml
